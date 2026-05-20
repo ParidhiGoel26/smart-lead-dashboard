@@ -1,0 +1,47 @@
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
+
+import { Toaster } from "react-hot-toast";
+
+import LoginPage from "./pages/LoginPage";
+
+import DashboardPage from "./pages/DashboardPage";
+
+import ProtectedRoute from "./routes/ProtectedRoute";
+
+function App() {
+
+  return (
+
+    <BrowserRouter>
+
+      <Toaster />
+
+      <Routes>
+
+        <Route
+          path="/"
+          element={<LoginPage />}
+        />
+
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+
+              <DashboardPage />
+
+            </ProtectedRoute>
+          }
+        />
+
+      </Routes>
+
+    </BrowserRouter>
+  );
+}
+
+export default App;
